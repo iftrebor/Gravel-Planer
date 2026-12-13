@@ -3,85 +3,89 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<title>Gravel‑Tour – Ernährungs‑ & Trinkplan</title>
+<title>Gravel Plan – Tour-Cockpit</title>
 <meta name="description" content="Persönlicher Ernährungs-, Trink- und Packplaner für Gravel-Touren.">
-<meta property="og:title" content="Gravel‑Tour – Ernährungs‑ & Trinkplan">
+<meta property="og:title" content="Gravel Plan – Tour-Cockpit">
 <meta property="og:description" content="Persönlicher Ernährungs-, Trink- und Packplaner für Gravel-Touren.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://iftrebor.github.io/Gravel-Planer/">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#0b0f14">
+<meta name="theme-color" content="#101610">
 <meta name="color-scheme" content="dark light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Gravel Plan">
 <style>
 :root{
-  --bg:#0b0f14; --panel:#121821; --card:#0f141c; --border:#213043;
-  --ink:#e6eef9; --muted:#8796ad; --accent:#2cc56f; --shadow:0 10px 30px rgba(0,0,0,.26);
-  --radius:18px; --safe-top:env(safe-area-inset-top,0px); --safe-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#101610; --panel:#171f18; --card:#202a20; --border:#344334;
+  --ink:#f4f4e8; --muted:#b0bba9; --accent:#c0dc68; --accent-strong:#91b83f;
+  --shadow:0 12px 32px rgba(0,0,0,.2); --radius:24px;
+  --safe-top:env(safe-area-inset-top,0px); --safe-bottom:env(safe-area-inset-bottom,0px);
   --text-sm:12px; --text-md:15px; --text-input:16px; --text-lg:22px; --text-kpi:22px;
   --space-1:8px; --space-2:10px; --space-3:12px; --space-4:14px;
 }
 :root.light{
-  --bg:#f5f7fb; --panel:#ffffff; --card:#f9fbff; --border:#d8e1ef;
-  --ink:#112132; --muted:#5f7086; --accent:#22a558; --shadow:0 10px 24px rgba(17,33,50,.08);
+  --bg:#f1f0e7; --panel:#f8f7ef; --card:#fffef8; --border:#d9dccd;
+  --ink:#202a1e; --muted:#64705d; --accent:#507631; --accent-strong:#3d6125;
+  --shadow:0 12px 28px rgba(35,47,30,.07);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{
-  margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.35;
-  padding:calc(var(--space-3) + var(--safe-top)) var(--space-3) calc(88px + var(--safe-bottom));
+  margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.4;
+  padding:calc(12px + var(--safe-top)) 16px calc(96px + var(--safe-bottom));
   overscroll-behavior-y:contain;
-  max-width:980px;margin-inline:auto
+  max-width:1120px;margin-inline:auto
 }
 button,input,select,summary{touch-action:manipulation}
 button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible{
-  outline:3px solid rgba(44,197,111,.7);
+  outline:3px solid var(--accent);
   outline-offset:2px;
 }
-.topbar{position:sticky;top:0;z-index:20;background:rgba(11,15,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding-bottom:var(--space-2);margin-bottom:var(--space-3)}
-:root.light .topbar{background:rgba(245,247,251,.92)}
-.header{display:flex;gap:var(--space-3);align-items:center;padding-top:2px}
-.appicon{width:52px;height:52px;border-radius:14px;box-shadow:var(--shadow)}
-.title h1{margin:0;font-size:var(--text-lg)}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:4px 0 10px;margin-bottom:12px}
+.header{display:flex;gap:12px;align-items:center;padding:3px 2px}
+.appicon{width:48px;height:48px;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.title h1{margin:0;font-size:20px;letter-spacing:-.04em}
 .subtitle,.help,.btn-help,.kpi .s,.kpi .k,.footer,.tabbtn,.badge{font-size:var(--text-sm)}
 .subtitle,.help,.btn-help,.kpi .s,.kpi .k,.footer,.tabbtn,.badge,.muted{color:var(--muted)}
 .subtitle{margin-top:3px}
-.toolbar{display:flex;gap:var(--space-1);flex-wrap:wrap;margin-top:var(--space-2)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .btn{
-  appearance:none;border:1px solid var(--border);background:var(--panel);color:var(--ink);padding:12px 14px;border-radius:14px;cursor:pointer;
-  min-height:46px;font-size:var(--text-md);font-weight:650;box-shadow:var(--shadow)
+  appearance:none;border:1px solid var(--border);background:var(--card);color:var(--ink);padding:12px 16px;border-radius:16px;cursor:pointer;
+  min-height:48px;font-size:var(--text-md);font-weight:700;box-shadow:none;transition:transform .16s ease,background .16s ease,border-color .16s ease
 }
-.btn.primary{background:linear-gradient(180deg,var(--accent),#1b944f);color:#08210f;border-color:#177d43}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);color:#182114;border-color:var(--accent)}
 .btn.ghost{background:transparent;box-shadow:none}
-.btn.small{padding:10px 12px;min-height:42px;font-size:14px}
-.btn.preset-active{background:linear-gradient(180deg,var(--accent),#1b944f);color:#08210f;border-color:#177d43}
+.btn.small{padding:9px 14px;min-height:42px;font-size:14px}
+.btn.preset-active{background:var(--accent);color:#182114;border-color:var(--accent)}
 .btn-help{display:block;font-weight:500;margin-top:4px;line-height:1.25}
-.tabs{position:fixed;left:0;right:0;bottom:0;height:calc(62px + var(--safe-bottom));z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;background:rgba(11,15,20,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--border);padding-bottom:var(--safe-bottom);overflow-anchor:none}
-:root.light .tabs{background:rgba(245,247,251,.96)}
-.tabbtn{border:none;border-right:1px solid var(--border);background:transparent;padding:4px 3px;font-weight:700;height:62px;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.15;white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:auto}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,1120px);height:calc(76px + var(--safe-bottom));z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--border);border-bottom:0;border-radius:24px 24px 0 0;padding:6px 6px var(--safe-bottom);overflow-anchor:none;box-shadow:0 -8px 28px rgba(0,0,0,.08)}
+.tabbtn{border:none;border-radius:16px;background:transparent;padding:5px 3px;font-weight:700;height:62px;min-height:0;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;text-align:center;font-size:11px;line-height:1.15;white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:auto}
+.tab-icon{font-size:17px;line-height:1}
 .tabbtn:last-child{border-right:none}
-.tabbtn.active{color:var(--ink);background:rgba(255,255,255,.03)}
-main{display:grid;gap:var(--space-4);min-height:calc(100svh - var(--safe-top) - 88px)}
-section.panel{display:none;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:var(--space-4);box-shadow:var(--shadow)}
+.tabbtn.active{color:var(--ink);background:color-mix(in srgb,var(--accent) 17%,transparent)}
+main{display:grid;gap:16px;min-height:calc(100svh - var(--safe-top) - 112px)}
+section.panel{display:none;background:var(--panel);border:1px solid var(--border);border-radius:28px;padding:20px;box-shadow:var(--shadow)}
 section.panel.active{display:block}
-section h2{margin:0 0 var(--space-3);font-size:19px}
-.card,.kpi{background:var(--card);border:1px solid var(--border);border-radius:16px}
-.card{padding:var(--space-3)}
-.card h3{margin:0 0 var(--space-1);font-size:15px}
+section h2{margin:0 0 16px;font-size:22px;letter-spacing:-.035em}
+.card,.kpi{background:var(--card);border:1px solid var(--border);border-radius:20px}
+.card{padding:16px}
+.card h3{margin:0 0 10px;font-size:15px;letter-spacing:-.01em}
 .row{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--space-2);align-items:start}
-.field{grid-column:span 6;background:rgba(0,0,0,.04);border:1px solid var(--border);padding:var(--space-2);border-radius:14px;min-width:0}
+.field{grid-column:span 6;background:color-mix(in srgb,var(--card) 75%,var(--panel));border:1px solid var(--border);padding:12px;border-radius:16px;min-width:0}
 .field.full{grid-column:span 12}
 .field-invalid input,.field-invalid select{border-color:#ef6461;box-shadow:0 0 0 3px rgba(239,100,97,.16)}
 .field-error{display:none;color:#ef8b88;font-size:12px;font-weight:700;margin-top:5px}
 .field-invalid .field-error{display:block}
 .field label{display:block;color:var(--muted);font-size:var(--text-sm);margin-bottom:6px}
-.field input,.field select{width:100%;padding:13px 12px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--ink);font-size:var(--text-input);min-height:48px}
+.field input,.field select{width:100%;padding:13px 12px;border-radius:13px;border:1px solid var(--border);background:var(--panel);color:var(--ink);font-size:var(--text-input);min-height:50px}
 .help{margin-top:5px}
 .pill{display:inline-flex;gap:var(--space-1);background:var(--card);border:1px solid var(--border);padding:8px 10px;border-radius:999px;align-items:center}
 .pill input{margin:0;width:18px;height:18px;min-height:auto}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(220px,1fr));gap:var(--space-2)}
+#tab-summary .cards{grid-template-columns:minmax(0,1fr)}
 @media(max-width:740px){.cards{grid-template-columns:1fr}}
 .food-section + .food-section{margin-top:18px;padding-top:18px;border-top:1px solid var(--border)}
 .food-section>h3{margin:0 0 var(--space-2)}
@@ -106,40 +110,51 @@ details>summary{cursor:pointer;font-weight:700}
 .checkitem input{margin-top:2px;width:20px;height:20px}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(120px,1fr));gap:var(--space-2)}
 @media(max-width:620px){.kpis{grid-template-columns:1fr 1fr}}
-.kpi{padding:var(--space-3)}
-.kpi .v{font-size:var(--text-kpi);font-weight:800}
+.kpi{padding:14px}
+.kpi .v{font-size:var(--text-kpi);font-weight:800;letter-spacing:-.04em}
 .badges{display:flex;gap:var(--space-1);flex-wrap:wrap;margin-top:var(--space-2)}
 .badge{display:inline-block;padding:7px 10px;border-radius:999px;border:1px solid var(--border);background:var(--card)}
 .footer{text-align:center;padding-bottom:8px}
 .plan-desktop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-4);align-items:start}
 .plan-desktop .left,.plan-desktop .right{display:grid;gap:var(--space-2);min-width:0}
-.plan-desktop .right,.plan-mobile > .kpis,.plan-mobile > .card{display:none}
+.plan-desktop .right{display:grid}
+.plan-mobile > .kpis,.plan-mobile > .card{display:none}
 .plan-mobile{display:none}
 @media(max-width:640px){
   .plan-desktop{display:none}
   .plan-mobile{display:grid;gap:var(--space-2)}
-  .plan-mobile>.toolbar{order:1}
-  #validationMessage_m{order:2}
-  .plan-mobile>.kpis{display:grid;order:3}
-  .plan-mobile>.card{display:block;order:4}
-  .plan-mobile-top{order:5;display:grid;grid-template-columns:1fr;gap:var(--space-2);align-items:start}
+  .plan-mobile>.toolbar{order:6}
+  #validationMessage_m{order:7}
+  .plan-mobile>.kpis{display:grid;order:1}
+  .plan-mobile>.card{display:block;order:2}
+  .plan-mobile-top{order:3;display:grid;grid-template-columns:1fr;gap:var(--space-2);align-items:start}
   .field{grid-column:span 12}
-  .card,.kpi{padding:var(--space-2)}
-  .kpi .v{font-size:20px}
-  .toolbar{margin-top:var(--space-2)}
+  .card{padding:14px}
+  .kpi{padding:15px}
+  .kpi .v{font-size:24px}
+  .toolbar{margin-top:8px}
   .header{align-items:flex-start}
-  .appicon{width:46px;height:46px;border-radius:12px}
-  .title h1{font-size:18px}
-  .subtitle{font-size:11px}
-  .topbar .toolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 1.15fr 1.15fr;gap:6px;overflow-x:auto;padding-bottom:2px}
-  .topbar .toolbar .btn{padding-inline:6px;min-height:42px;font-size:12px;white-space:nowrap}
-  .topbar .toolbar .btn.primary{grid-column:5}
-  .topbar .toolbar .theme-controls{grid-column:6}
-  .plan-mobile-top .card{border-radius:14px}
+  .appicon{width:44px;height:44px;border-radius:14px}
+  .title h1{font-size:19px}
+  .subtitle{font-size:12px}
+  .topbar .toolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) repeat(2,44px);gap:5px;overflow:visible;padding:2px 0 3px}
+  .topbar .toolbar .btn{min-width:0;padding-inline:3px;min-height:40px;font-size:12px;white-space:nowrap}
+  .topbar .toolbar .btn.primary,.topbar .toolbar .theme-controls{padding-inline:4px;font-size:17px}
+  .control-label{display:none}
+  .plan-mobile-top .card{border-radius:20px}
   .plan-mobile>.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tabbtn{font-size:11px}
+  .plan-mobile>.kpis .kpi:nth-child(-n+2){background:color-mix(in srgb,var(--accent) 12%,var(--card));border-color:color-mix(in srgb,var(--accent) 35%,var(--border))}
+  .plan-mobile>.kpis .kpi:nth-child(-n+2) .v{font-size:27px}
+  .plan-mobile>.card .badges{gap:7px}
+  .badge{background:color-mix(in srgb,var(--accent) 9%,var(--card));border-color:color-mix(in srgb,var(--accent) 25%,var(--border))}
+  #tab-plan{padding:18px 14px 20px}
+  #tab-plan>h2{font-size:14px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 12px}
+  .plan-mobile-top .row{gap:8px}
+  .plan-mobile-top .field{padding:12px}
+  .tabs{width:100%;height:calc(76px + var(--safe-bottom));padding-inline:4px}
+  .tabbtn{font-size:10px}
 }
-@media(max-width:360px){.tabbtn{font-size:10px;padding-inline:2px}}
+@media(max-width:360px){body{padding-inline:10px}.tabbtn{font-size:9px}.tab-icon{font-size:16px}.tabs{padding-inline:2px}}
 </style>
 </head>
 <body>
@@ -147,8 +162,8 @@ details>summary{cursor:pointer;font-weight:700}
   <div class="header">
     <img class="appicon" src="icon-192.png" alt="Gravel Icon">
     <div class="title">
-      <h1>Gravel‑Tour – Ernährungs‑ & Trinkplan</h1>
-      <div class="subtitle">Gel-Konzentrat & Preset-Markierung</div>
+      <h1>Gravel Plan</h1>
+      <div class="subtitle">Dein Gravel-Cockpit · Tour & Fueling</div>
     </div>
   </div>
   <div class="toolbar">
@@ -156,14 +171,14 @@ details>summary{cursor:pointer;font-weight:700}
     <button class="btn small" id="preset130">130 km</button>
     <button class="btn small" id="preset170">170 km</button>
     <button class="btn small" id="preset200">200 km</button>
-    <button class="btn primary small" id="shareBtn">↗️ Teilen</button>
-    <button class="btn small theme-controls" id="themeToggle">🌗 Hell/Dunkel</button>
+    <button class="btn primary small" id="shareBtn" aria-label="Tourplan teilen" title="Tourplan teilen"><span aria-hidden="true">↗</span><span class="control-label">Teilen</span></button>
+    <button class="btn small theme-controls" id="themeToggle" aria-label="Darstellung wechseln" title="Darstellung wechseln"><span aria-hidden="true">◐</span><span class="control-label">Theme</span></button>
   </div>
 </div>
 
 <main>
-  <section class="panel active" id="tab-plan">
-    <h2>Plan</h2>
+  <section class="panel active" id="tab-plan" role="tabpanel" aria-labelledby="nav-plan" aria-hidden="false" tabindex="0">
+    <h2>Deine Tour</h2>
 
     <div class="plan-desktop">
       <div class="left">
@@ -388,7 +403,7 @@ details>summary{cursor:pointer;font-weight:700}
     </div>
   </section>
 
-  <section class="panel" id="tab-gel">
+  <section class="panel" id="tab-gel" role="tabpanel" aria-labelledby="nav-gel" aria-hidden="true" tabindex="0">
     <h2>Gel vorbereiten</h2>
     <div class="gel-cards">
       <div class="card gel-card">
@@ -402,7 +417,7 @@ details>summary{cursor:pointer;font-weight:700}
     </div>
   </section>
 
-  <section class="panel" id="tab-food">
+  <section class="panel" id="tab-food" role="tabpanel" aria-labelledby="nav-food" aria-hidden="true" tabindex="0">
     <h2>Verpflegung</h2>
     <div class="food-section">
       <h3>Lebensmittel & Getränke</h3>
@@ -419,7 +434,7 @@ details>summary{cursor:pointer;font-weight:700}
     </div>
   </section>
 
-  <section class="panel" id="tab-checklist">
+  <section class="panel" id="tab-checklist" role="tabpanel" aria-labelledby="nav-checklist" aria-hidden="true" tabindex="0">
     <h2>Packliste</h2>
     <details open><summary>Am Rad / Werkzeug 🔧</summary><div class="checkgrid" id="c_tools" style="margin-top:10px"></div></details>
     <details open><summary>Verpflegung / Hydration 🍌</summary><div class="checkgrid" id="c_food" style="margin-top:10px"></div></details>
@@ -430,7 +445,7 @@ details>summary{cursor:pointer;font-weight:700}
     <details open><summary>Packlisten‑Logik</summary><ul id="packLogic" class="small"></ul></details>
   </section>
 
-  <section class="panel" id="tab-summary">
+  <section class="panel" id="tab-summary" role="tabpanel" aria-labelledby="nav-summary" aria-hidden="true" tabindex="0">
     <h2>Zusammenfassung</h2>
     <div class="kpis">
       <div class="kpi"><div class="k">Distanz</div><div class="v" id="sumDistance">–</div><div class="s">km</div></div>
@@ -446,11 +461,11 @@ details>summary{cursor:pointer;font-weight:700}
 </main>
 
 <div class="tabs" role="tablist" aria-label="Navigationsbereich">
-  <button class="tabbtn active" data-tab="tab-plan" role="tab" aria-selected="true" aria-controls="tab-plan">Plan</button>
-  <button class="tabbtn" data-tab="tab-gel" role="tab" aria-selected="false" aria-controls="tab-gel">Gel vorbereiten</button>
-  <button class="tabbtn" data-tab="tab-food" role="tab" aria-selected="false" aria-controls="tab-food">Verpflegung</button>
-  <button class="tabbtn" data-tab="tab-checklist" role="tab" aria-selected="false" aria-controls="tab-checklist">Packliste</button>
-  <button class="tabbtn" data-tab="tab-summary" role="tab" aria-selected="false" aria-controls="tab-summary">Übersicht</button>
+  <button class="tabbtn active" id="nav-plan" data-tab="tab-plan" role="tab" aria-selected="true" aria-controls="tab-plan" aria-label="Tourplan"><span class="tab-icon" aria-hidden="true">🚴</span><span>Tour</span></button>
+  <button class="tabbtn" id="nav-gel" data-tab="tab-gel" role="tab" aria-selected="false" aria-controls="tab-gel" aria-label="Gel vorbereiten"><span class="tab-icon" aria-hidden="true">🧪</span><span>Gel</span></button>
+  <button class="tabbtn" id="nav-food" data-tab="tab-food" role="tab" aria-selected="false" aria-controls="tab-food" aria-label="Verpflegung"><span class="tab-icon" aria-hidden="true">🍌</span><span>Essen</span></button>
+  <button class="tabbtn" id="nav-checklist" data-tab="tab-checklist" role="tab" aria-selected="false" aria-controls="tab-checklist" aria-label="Packliste"><span class="tab-icon" aria-hidden="true">🎒</span><span>Packen</span></button>
+  <button class="tabbtn" id="nav-summary" data-tab="tab-summary" role="tab" aria-selected="false" aria-controls="tab-summary" aria-label="Zusammenfassung"><span class="tab-icon" aria-hidden="true">📋</span><span>Übersicht</span></button>
 </div>
 
 <script type="module">
@@ -501,6 +516,7 @@ document.querySelectorAll('.tabbtn').forEach(btn => btn.addEventListener('click'
 
 function applyTheme(theme){
   document.documentElement.classList.toggle('light', theme === 'light');
+  document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#f1f0e7' : '#101610';
   localStorage.setItem(THEME_KEY, theme);
 }
 function toggleTheme(){
