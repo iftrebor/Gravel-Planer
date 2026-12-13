@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gravel-plan-v63-cache';
+const CACHE_NAME = 'gravel-plan-v64-cache';
 const APP_SHELL = [
   './',
   './index.html',
